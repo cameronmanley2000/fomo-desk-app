@@ -421,7 +421,7 @@
       "<button class='rowi lnk' id='acInvite'><span>Invite a friend</span><span class='chev'>›</span></button></div>";
     h += "<div class='card group'>" +
       "<div class='rowi'><span>Pushes</span><span>" + (ac.push && ac.push.telegram ? "Telegram connected" : "Telegram: not connected") + "</span></div>" +
-      "<button class='rowi lnk' id='testPush' disabled><span>Send test push</span><span class='mu'>needs Telegram</span></button>" +
+      "<button class='rowi lnk' id='testPush' disabled><span>Send test push</span><span class='mu'>" + (ac.push && ac.push.telegram ? "from the desk" : "needs Telegram") + "</span></button>" +
       "<button class='rowi lnk' disabled><span>Enable notifications</span><span class='mu'>Plan B: Telegram only</span></button>" +
       "<button class='rowi lnk' disabled><span>Watch in Grok Bot</span><span class='mu'>not linked yet</span></button></div>";
     h += "<div class='card group'><div class='rowi'><span>Copy picks</span><div class='seg sm off'><button class='on'>off</button><button disabled>24h</button><button disabled>12h</button><button disabled>6h</button></div></div>" +
