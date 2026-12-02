@@ -501,11 +501,21 @@
       setTimeout(function () { closeSheet(); poll(); }, 1200);
     }, function (e) { s.busy = false; sellUpdate(); say("Not sent: " + e.message, true); });
   }
+  function gateRows(g) {
+    if (!g) return "<div>The FOMO click lane stays off until the $2 test trade passes (STEP 15, test 9).</div>";
+    var rows = [
+      [g.paper_nights >= g.needed_nights, g.needed_nights + " full PAPER night in the desk (" + g.paper_nights + " so far)"],
+      [!!g.step15_passed, "STEP 15 passed"],
+      [!!g.clicks_enabled, "Real clicks switched on by you"],
+      [false, "You type LIVE here"]
+    ];
+    return rows.map(function (r) { return "<div class='grow'><span class='" + (r[0] ? "up" : "dn") + "'>" + (r[0] ? "✓" : "✕") + "</span> " + esc(r[1]) + "</div>"; }).join("");
+  }
   function liveSheet() {
     var ac = S.cache.account || {}, locked = ac.live_locked !== false;
     openSheet("<div class='grab'></div><div class='sh-t'><b>Switch to LIVE</b></div>" +
       "<p class='sh-s'>LIVE puts real money behind the click lane. Type LIVE to confirm.</p>" +
-      (locked ? "<div class='sh-msg bad'>🔒 LIVE is locked. The FOMO click lane stays off until the $2 test trade passes (STEP 15, test 9).</div>" : "") +
+      (locked ? "<div class='sh-msg bad'>🔒 LIVE is locked. Still closed:" + gateRows(ac.live_gate) + "</div>" : "") +
       "<input id='liveIn' class='search' placeholder='Type LIVE' autocapitalize='characters' autocorrect='off' spellcheck='false'" + (locked ? " disabled" : "") + ">" +
       "<div class='sh-msg' id='liveMsg' hidden></div>" +
       "<button class='btn red wide' id='liveGo' disabled>Switch to LIVE</button><button class='btn gray wide' id='liveCancel'>Stay on PAPER</button>");
