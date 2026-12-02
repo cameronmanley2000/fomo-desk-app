@@ -1,7 +1,7 @@
 // Service worker: caches the app shell so it opens offline. Network-first so new versions show up
 // right away. Never touches cross-origin requests (the live data comes from the gist and is never cached).
-const CACHE = "desk-shell-v4";
-const SHELL = ["./", "index.html", "app.css?v=4", "app.js?v=4", "chart.js?v=4", "manifest.json", "icons/apple-touch-icon.png"];
+const CACHE = "desk-shell-v5";
+const SHELL = ["./", "index.html", "app.css?v=5", "app.js?v=5", "chart.js?v=5", "manifest.json", "icons/apple-touch-icon.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

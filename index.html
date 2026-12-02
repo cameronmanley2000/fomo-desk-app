@@ -11,8 +11,9 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Desk</title>
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="app.css?v=4">
+<link rel="stylesheet" href="app.css?v=5">
 </head>
 <body>
 <div id="err" class="errrow" hidden></div>
@@ -26,31 +27,32 @@
       <button class="iconbtn" id="bellBtn" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg><i class="dot" id="bellDot" hidden></i></button>
     </div>
   </header>
-  <input id="search" class="search" placeholder="Name, symbol or mint" hidden>
-
-  <div id="demoBanner" class="demo" hidden>DEMO DATA · simulated PAPER ticks on fake DEMO coins, not market data</div>
+  <input id="search" class="search" placeholder="Name, symbol or mint" autocapitalize="off" autocorrect="off" spellcheck="false" hidden>
+  <div id="searchRes" class="list" hidden></div>
+  <div class="demo" hidden>DEMO DATA</div>
 
   <section class="hero">
-    <div class="balrow"><div id="bal" class="odo" aria-live="off"><span class="sk" style="width:220px;height:64px"></span></div><span class="paper" id="paperBadge">PAPER</span></div>
+    <div class="balrow"><div id="bal" class="odo" aria-live="off"><span class="sk" style="width:230px;height:64px"></span></div><span class="paper" id="paperBadge" hidden>PAPER</span></div>
     <div class="subrow"><span id="pct" class="pct">&nbsp;</span><span id="mult" class="mult" hidden></span></div>
   </section>
 
   <section class="chartwrap">
     <canvas id="chart"></canvas>
+    <div id="chartSk" class="skfill chartsk"></div>
     <div id="chartEmpty" class="chartempty" hidden>Waiting for the first trade</div>
     <div class="ranges" id="ranges">
-      <button data-r="live" class="on">LIVE</button><button data-r="1h">1H</button><button data-r="4h">4H</button><button data-r="1d">1D</button><button data-r="1w">1W</button><button data-r="all">ALL</button>
+      <button data-r="LIVE" class="on">LIVE</button><button data-r="1H">1H</button><button data-r="4H">4H</button><button data-r="1D">1D</button><button data-r="1W">1W</button><button data-r="ALL">ALL</button>
     </div>
   </section>
 
   <section class="live card" id="liveCard">
-    <div class="screen" id="screen">
+    <div class="screen" id="screen" role="button" aria-label="Open the live screen">
       <img id="imgA" alt="" class="fr on"><img id="imgB" alt="" class="fr">
       <div class="skfill" id="screenSk"></div>
       <div class="ov tl"><i class="ldot" id="ldot"></i><span id="ltxt">Waiting for a frame</span></div>
       <div class="ov tr" id="lane">Idle</div>
     </div>
-    <div class="lastorder" id="lastOrder"><span id="loText">No orders yet</span><span class="checks" id="loChecks"></span></div>
+    <div class="lastorder" id="lastOrder"><span id="loText" class="loText">No orders yet</span><span class="checks" id="loChecks"></span></div>
   </section>
 
   <h2 class="sec">Bots · <span id="botsCount">5</span> running</h2>
@@ -63,41 +65,56 @@
 
 <main id="bots" class="tab">
   <header class="nav simple"><div class="title big">Bots</div></header>
+  <div class="demo" hidden>DEMO DATA</div>
   <div id="botList"></div>
-  <p class="note">Pause and settings go through Telegram while the desk is on Plan B. The switches here are read-only.</p>
+  <p class="note" id="botsNote"></p>
 </main>
 
 <main id="activity" class="tab">
   <header class="nav simple"><div class="title big">Activity</div></header>
+  <div class="demo" hidden>DEMO DATA</div>
   <div class="list" id="actList"></div>
 </main>
 
 <main id="account" class="tab">
   <header class="nav simple"><div class="title big">Account</div></header>
-  <div class="card group">
-    <div class="rowi"><span>Mode</span><span id="acMode" class="paper">PAPER</span></div>
-    <div class="rowi"><span>PAPER start cash</span><span id="acCash" class="num">—</span></div>
-    <div class="rowi"><span>Last update</span><span id="acTs" class="num">—</span></div>
-    <div class="rowi"><span>Data</span><span id="acDemo">—</span></div>
-  </div>
-  <div class="card group">
-    <a class="rowi lnk" id="acProfile" target="_blank" rel="noopener"><span>Your FOMO profile</span><span class="chev">›</span></a>
-    <button class="rowi lnk" id="acInvite"><span>Invite a friend</span><span class="chev">›</span></button>
-  </div>
-  <div class="card group">
-    <button class="rowi lnk" id="acForget"><span class="red">Disconnect this device</span><span class="chev">›</span></button>
-  </div>
-  <p class="note" id="toast"></p>
+  <div class="demo" hidden>DEMO DATA</div>
+  <div id="acBody"></div>
+  <p class="note" id="toast" role="status"></p>
+</main>
+
+<main id="coin" class="tab">
+  <header class="nav sub">
+    <button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="subtitle" id="coinTitle"></div>
+    <span class="paper" id="coinPaper" hidden>PAPER</span>
+  </header>
+  <div class="demo" hidden>DEMO DATA</div>
+  <div id="coinBody"></div>
+</main>
+
+<main id="audit" class="tab">
+  <header class="nav sub">
+    <button class="back" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="subtitle" id="auditTitle"></div>
+  </header>
+  <div class="demo" hidden>DEMO DATA</div>
+  <div id="auditBody"></div>
 </main>
 
 <div id="setup" class="setup" hidden>
   <div class="card pad"><h2>Not connected</h2><p>Open the private link you were given. It stores this desk's data address on this device only. Nothing is saved in the public app.</p>
   <p class="paste">Already added to your Home Screen and seeing this? Paste the private link here:</p>
-  <input id="pasteIn" class="search" placeholder="Private link" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="pasteBtn" class="rowi lnk" style="border-radius:12px;background:var(--c2);justify-content:center;margin-top:4px"><span style="color:var(--tx)">Connect</span></button></div>
+  <input id="pasteIn" class="search" placeholder="Private link" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="pasteBtn" class="btnwide">Connect</button></div>
 </div>
 
+<div id="sheetBack" class="sheetback" hidden></div>
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" hidden></div>
+
 <div id="full" class="full" hidden>
-  <img id="fullImg" alt=""><button id="fullClose" class="fclose" aria-label="Close">✕</button>
+  <div class="fstage" id="fstage"><img id="fullImg" alt=""></div>
+  <button id="fullClose" class="fclose" aria-label="Close">✕</button>
+  <div class="ffoot"><a id="fullFomo" class="btn blue" target="_blank" rel="noopener" hidden>Open on FOMO</a><span id="fullNote" class="fnote"></span></div>
 </div>
 
 <nav class="tabbar" id="tabbar">
@@ -106,7 +123,7 @@
   <button data-go="activity"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Activity</span></button>
   <button data-go="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Account</span></button>
 </nav>
-<script src="chart.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="chart.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
