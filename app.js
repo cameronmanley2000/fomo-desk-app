@@ -637,7 +637,7 @@
     }
     if (r.name === "coin") renderCoin();
     if (r.name === "audit") renderAudit();
-    if (st) $("foot").textContent = "Updated " + clock(st.ts) + " · refreshes every 15s";
+    if (st) $("foot").textContent = "Updated " + clock(st.ts) + " · refreshes every " + ((st.hosting && st.hosting.frame_every_s) || 15) + "s";
   }
   function fetchView() {
     var r = curRoute(), jobs = [];
