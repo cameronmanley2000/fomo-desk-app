@@ -2,7 +2,7 @@
    delivered once through the URL fragment #d=<user>/<gistid>). Polls every 15s. */
 (function () {
   "use strict";
-  var POLL_MS = 15000, STALE_S = 60, LIVE_FRAME_S = 20;
+  var POLL_MS = 15000, STALE_S = 60, LIVE_FRAME_S = 35;
   var LS_D = "desk.d", LS_LAST = "desk.last", LS_SEEN = "desk.seen";
   var $ = function (id) { return document.getElementById(id); };
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
