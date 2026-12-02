@@ -1,20 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#000000">
-  <title>Desk</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="app.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Desk">
+<meta name="robots" content="noindex,nofollow">
+<title>Desk</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css?v=3">
 </head>
 <body>
-  <main>
-    <p>PAPER desk — app shell comes in a later step.</p>
-  </main>
-  <script src="app.js"></script>
+<div id="err" class="errrow" hidden></div>
+
+<main id="home" class="tab on">
+  <header class="nav">
+    <button class="avatar" data-go="account" aria-label="Account">G</button>
+    <div class="title">Grok Bot <span class="chev">›</span></div>
+    <div class="navr">
+      <button class="iconbtn" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button>
+      <button class="iconbtn" id="bellBtn" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg><i class="dot" id="bellDot" hidden></i></button>
+    </div>
+  </header>
+  <input id="search" class="search" placeholder="Name, symbol or mint" hidden>
+
+  <div id="demoBanner" class="demo" hidden>DEMO DATA · simulated PAPER ticks on fake DEMO coins, not market data</div>
+
+  <section class="hero">
+    <div class="balrow"><div id="bal" class="odo" aria-live="off"><span class="sk" style="width:220px;height:64px"></span></div><span class="paper" id="paperBadge">PAPER</span></div>
+    <div class="subrow"><span id="pct" class="pct">&nbsp;</span><span id="mult" class="mult" hidden></span></div>
+  </section>
+
+  <section class="chartwrap">
+    <canvas id="chart"></canvas>
+    <div id="chartEmpty" class="chartempty" hidden>Waiting for the first trade</div>
+    <div class="ranges" id="ranges">
+      <button data-r="live" class="on">LIVE</button><button data-r="1h">1H</button><button data-r="4h">4H</button><button data-r="1d">1D</button><button data-r="1w">1W</button><button data-r="all">ALL</button>
+    </div>
+  </section>
+
+  <section class="live card" id="liveCard">
+    <div class="screen" id="screen">
+      <img id="imgA" alt="" class="fr on"><img id="imgB" alt="" class="fr">
+      <div class="skfill" id="screenSk"></div>
+      <div class="ov tl"><i class="ldot" id="ldot"></i><span id="ltxt">Waiting for a frame</span></div>
+      <div class="ov tr" id="lane">Idle</div>
+    </div>
+    <div class="lastorder" id="lastOrder"><span id="loText">No orders yet</span><span class="checks" id="loChecks"></span></div>
+  </section>
+
+  <h2 class="sec">Bots · <span id="botsCount">5</span> running</h2>
+  <div class="carousel" id="carousel"></div>
+
+  <h2 class="sec row"><span>Activity</span><button class="link" data-go="activity">See all</button></h2>
+  <div class="list" id="homeAct"></div>
+  <div class="foot" id="foot"></div>
+</main>
+
+<main id="bots" class="tab">
+  <header class="nav simple"><div class="title big">Bots</div></header>
+  <div id="botList"></div>
+  <p class="note">Pause and settings go through Telegram while the desk is on Plan B. The switches here are read-only.</p>
+</main>
+
+<main id="activity" class="tab">
+  <header class="nav simple"><div class="title big">Activity</div></header>
+  <div class="list" id="actList"></div>
+</main>
+
+<main id="account" class="tab">
+  <header class="nav simple"><div class="title big">Account</div></header>
+  <div class="card group">
+    <div class="rowi"><span>Mode</span><span id="acMode" class="paper">PAPER</span></div>
+    <div class="rowi"><span>PAPER start cash</span><span id="acCash" class="num">—</span></div>
+    <div class="rowi"><span>Last update</span><span id="acTs" class="num">—</span></div>
+    <div class="rowi"><span>Data</span><span id="acDemo">—</span></div>
+  </div>
+  <div class="card group">
+    <a class="rowi lnk" id="acProfile" target="_blank" rel="noopener"><span>Your FOMO profile</span><span class="chev">›</span></a>
+    <button class="rowi lnk" id="acInvite"><span>Invite a friend</span><span class="chev">›</span></button>
+  </div>
+  <div class="card group">
+    <button class="rowi lnk" id="acForget"><span class="red">Disconnect this device</span><span class="chev">›</span></button>
+  </div>
+  <p class="note" id="toast"></p>
+</main>
+
+<div id="setup" class="setup" hidden>
+  <div class="card pad"><h2>Not connected</h2><p>Open the private link you were given. It stores this desk's data address on this device only. Nothing is saved in the public app.</p>
+  <p class="paste">Already added to your Home Screen and seeing this? Paste the private link here:</p>
+  <input id="pasteIn" class="search" placeholder="Private link" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="pasteBtn" class="rowi lnk" style="border-radius:12px;background:var(--c2);justify-content:center;margin-top:4px"><span style="color:var(--tx)">Connect</span></button></div>
+</div>
+
+<div id="full" class="full" hidden>
+  <img id="fullImg" alt=""><button id="fullClose" class="fclose" aria-label="Close">✕</button>
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <button data-go="home" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></button>
+  <button data-go="bots"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg><span>Bots</span></button>
+  <button data-go="activity"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Activity</span></button>
+  <button data-go="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Account</span></button>
+</nav>
+<script src="chart.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
