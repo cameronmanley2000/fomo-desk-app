@@ -288,7 +288,7 @@
     var d = $("ldot"), t = $("ltxt");
     if (!S.frameTs) { d.className = "ldot"; t.textContent = "Waiting for a frame"; return; }
     var live = nowS() - S.frameTs < liveThreshold(S.state);
-    d.className = "ldot" + (live ? " live" : ""); t.textContent = live ? (S.state && S.state.demo ? "Live · Demo frame" : "Live · Bot's computer") : "Last frame " + clock(S.frameTs);
+    d.className = "ldot" + (live ? " live" : ""); t.textContent = live ? (S.state && S.state.demo ? "Live · Demo frame" : (S.state && S.state.frame_kind === "status" ? "Live · Desk status (PAPER)" : "Live · Bot's computer")) : "Last frame " + clock(S.frameTs);
   }
   function showFrame(fr) {
     if (!fr || !fr.b64 || fr.ts === S.frameTs) return;
