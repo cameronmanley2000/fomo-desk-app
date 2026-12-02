@@ -391,6 +391,10 @@
   /* --- Account tab */
   var GROUPS = ["scanner", "analyst", "social", "brain", "executor", "risk", "desk"];
   var TIME_KEYS = /\.(night_start|lock_time|report_time)$/;
+  function settingHint(k, set) {
+    var ef = set.effective && set.effective[k];
+    return ef && ef.note ? "<div class='shint'>" + esc(ef.note) + "</div>" : "";
+  }
   function settingRow(k, v, set, canEdit) {
     var lab = labelOf(k), range = (set.ranges || {})[k], en = (set.enums || {})[k], priv = (set.private || []).indexOf(k) >= 0, dis = canEdit ? "" : " disabled";
     if (k === "desk.mode") return "";
@@ -402,9 +406,9 @@
       var isInt = Number.isInteger(v) && Number.isInteger(range[0]) && Number.isInteger(range[1]);
       var step = niceStep(range[0], range[1], isInt);
       return "<div class='srow'><div class='sl1'><span>" + esc(lab.text) + "</span><span class='nwrap'><input class='nbox' type='number' inputmode='decimal' value='" + v + "' min='" + range[0] + "' max='" + range[1] + "' step='any' data-num='" + esc(k) + "'" + dis + "><em>" + esc(lab.unit) + "</em></span></div>" +
-        "<input class='rng' type='range' min='" + range[0] + "' max='" + range[1] + "' step='" + step + "' value='" + v + "' data-rng='" + esc(k) + "'" + dis + " aria-label='" + esc(lab.text) + "'></div>";
+        "<input class='rng' type='range' min='" + range[0] + "' max='" + range[1] + "' step='" + step + "' value='" + v + "' data-rng='" + esc(k) + "'" + dis + " aria-label='" + esc(lab.text) + "'></div>" + settingHint(k, set);
     }
-    return "<div class='srow'><div class='sl1'><span>" + esc(lab.text) + "</span><span class='mu'>" + esc(v) + "</span></div></div>";
+    return "<div class='srow'><div class='sl1'><span>" + esc(lab.text) + "</span><span class='mu'>" + esc(v) + "</span></div></div>" + settingHint(k, set);
   }
   function renderAccount() {
     var st = S.state, ac = S.cache.account || {}, set = S.cache.settings, el = $("acBody");
@@ -435,6 +439,13 @@
           keys.map(function (k) { return settingRow(k, set.settings[k], set, canEdit); }).join("") + "</details>";
       }).join("");
     } else h += "<div class='sk' style='width:100%;height:160px'></div>";
+    var ch = (set && set.changes) || [];
+    if (ch.length) {
+      h += "<h2 class='sec'>Recent changes</h2><div class='card group'>" + ch.map(function (c) {
+        var name = (c.key || "").split(".").pop();
+        return "<div class='rowi'><span>" + esc(name) + " " + esc(String(c.old)) + " → " + esc(String(c.new)) + "</span><span class='mu'>" + esc(c.who || "") + "</span></div>";
+      }).join("") + "</div>";
+    }
     h += "<div class='card group' style='margin-top:14px'>" +
       "<div class='rowi'><span>Desk link</span><span>" + (S.api ? "connected" : "Plan B · read only") + "</span></div>" +
       (S.api ? "<button class='rowi lnk' id='apiOff'><span class='red'>Remove desk link</span><span class='chev'>›</span></button>" : "") +
